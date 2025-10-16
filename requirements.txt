@@ -1,0 +1,8 @@
+pep8
+pylint
+astroid
+sphinx
+nose
+pyparsing
+six
+coverage
