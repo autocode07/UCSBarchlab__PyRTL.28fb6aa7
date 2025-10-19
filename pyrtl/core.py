@@ -750,6 +750,10 @@ def _get_debug_mode():
 
 
 def _get_useful_callpoint_name():
+    frame_stack = inspect.stack()
+    loc = None
+
+    import inspect
     """ Attempts to find the lowest user-level call into the pyrtl module
     :return (string, int) or None: the file name and line number respectively
 
@@ -760,12 +764,6 @@ def _get_useful_callpoint_name():
     call to some pyrtl intrisic (for example, calling "mux").   If the
     attempt to find the callpoint fails for any reason, None is returned.
     """
-    if not _setting_slower_but_more_descriptive_tmps:
-        return None
-
-    import inspect
-    loc = None
-    frame_stack = inspect.stack()
     try:
         for frame in frame_stack:
             modname = inspect.getmodule(frame[0]).__name__
@@ -780,6 +778,8 @@ def _get_useful_callpoint_name():
     finally:
         del frame_stack
     return loc
+    if not _setting_slower_but_more_descriptive_tmps:
+        return None
 
 
 def working_block(block=None):
