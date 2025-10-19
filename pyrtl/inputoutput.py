@@ -112,13 +112,13 @@ def input_from_blif(blif, block=None, merge_io_vectors=True, clock_name='clk'):
             if input_name == clock_name:
                 clk_set.add(input_name)
             elif not merge_io_vectors or bitwidth == 1:
-                block.add_wirevector(Input(bitwidth=1, name=input_name))
-            else:
                 wire_in = Input(bitwidth=bitwidth, name=input_name, block=block)
                 for i in range(bitwidth):
                     bit_name = input_name + '[' + str(i) + ']'
                     bit_wire = WireVector(bitwidth=1, name=bit_name, block=block)
                     bit_wire <<= wire_in[i]
+            else:
+                block.add_wirevector(Input(bitwidth=1, name=input_name))
 
     def extract_outputs(model):
         start_names = [re.sub(r'\[([0-9]+)\]$', '', x) for x in model['output_list']]
@@ -126,8 +126,6 @@ def input_from_blif(blif, block=None, merge_io_vectors=True, clock_name='clk'):
         for output_name in name_counts:
             bitwidth = name_counts[output_name]
             if not merge_io_vectors or bitwidth == 1:
-                block.add_wirevector(Output(bitwidth=1, name=output_name))
-            else:
                 wire_out = Output(bitwidth=bitwidth, name=output_name, block=block)
                 bit_list = []
                 for i in range(bitwidth):
@@ -135,6 +133,8 @@ def input_from_blif(blif, block=None, merge_io_vectors=True, clock_name='clk'):
                     bit_wire = WireVector(bitwidth=1, name=bit_name, block=block)
                     bit_list.append(bit_wire)
                 wire_out <<= concat_list(bit_list)
+            else:
+                block.add_wirevector(Output(bitwidth=1, name=output_name))
 
     def extract_commands(model):
         # for each "command" (dff or net) in the model
