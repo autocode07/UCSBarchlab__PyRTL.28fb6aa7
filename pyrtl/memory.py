@@ -91,27 +91,6 @@ class _MemReadBase(object):
     it implements the read and initialization operations needed for
     both of them"""
 
-    # FIXME: right now read port is built unconditionally (no read enable)
-
-    def __init__(self,  bitwidth, addrwidth, name, max_read_ports, asynchronous, block):
-        self.max_read_ports = max_read_ports
-        self.read_ports = 0
-        self.block = working_block(block)
-        name = next_tempvar_name(name)
-
-        if bitwidth <= 0:
-            raise PyrtlError('bitwidth must be >= 1')
-        if addrwidth <= 0:
-            raise PyrtlError('addrwidth must be >= 1')
-
-        self.bitwidth = bitwidth
-        self.name = name
-        self.addrwidth = addrwidth
-        self.readport_nets = []
-        self.id = _memIndex.next_index()
-        self.asynchronous = asynchronous
-        self.block._add_memblock(self)
-
     def __getitem__(self, item):
         """ Builds circuitry to retrieve an item from the memory """
         item = as_wires(item, bitwidth=self.addrwidth, truncating=False)
