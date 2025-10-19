@@ -590,10 +590,6 @@ class Const(WireVector):
         self._validate_bitwidth(bitwidth)
         from .helperfuncs import infer_val_and_bitwidth
         num, bitwidth = infer_val_and_bitwidth(val, bitwidth)
-
-        if num < 0:
-            raise PyrtlInternalError(
-                'Const somehow evaluating to negative integer after checks')
         if (num >> bitwidth) != 0:
             raise PyrtlError(
                 'error constant "%s" cannot fit in the specified %d bits'
