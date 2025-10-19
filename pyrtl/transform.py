@@ -42,10 +42,8 @@ def net_transform(transform_func, block=None, **kwargs):
 
 def all_nets(transform_func):
     """Decorator that wraps a net transform function"""
-    @functools.wraps(transform_func)
-    def t_res(**kwargs):
-        net_transform(transform_func, **kwargs)
-    return t_res
+    """TODO: Implement this function"""
+    pass
 
 
 def wire_transform(transform_func, select_types=WireVector,

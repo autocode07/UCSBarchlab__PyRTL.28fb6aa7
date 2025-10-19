@@ -86,7 +86,8 @@ class _Otherwise(object):
         _push_condition(otherwise)
 
     def __exit__(self, *exc_info):
-        _pop_condition()
+        """TODO: Implement this function"""
+        pass
 
 
 def _reset_conditional_state():

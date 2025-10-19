@@ -243,7 +243,8 @@ class WireVector(object):
         """ Creates a LogicNet that ors two wires together into a single wire
             :return Wirevector: the result wire of the operation
         """
-        return self._two_var_op(other, '|')
+        """TODO: Implement this function"""
+        pass
 
     def __ror__(self, other):
         return self._two_var_op(other, '|')
@@ -725,7 +726,7 @@ class Register(WireVector):
         working_block().add_net(net)
 
 
-class Bundle(WireVector):
+class Bundle():
     """ A WireVector whose individual bits are named.
 
     The initializer takes as its first argument the name of a class whose
