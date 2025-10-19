@@ -91,6 +91,14 @@ class _MemReadBase(object):
     it implements the read and initialization operations needed for
     both of them"""
 
+    def __setitem__(self, key, value):
+        """ Not legal on a object that only allows for reads"""
+        raise PyrtlError("error, invalid call __setitem__ made on _MemReadBase")
+
+    def _readaccess(self, addr):
+        # FIXME: add conditional read ports
+        return self._build_read_port(addr)
+
     # FIXME: right now read port is built unconditionally (no read enable)
 
     def __init__(self,  bitwidth, addrwidth, name, max_read_ports, asynchronous, block):
@@ -119,10 +127,6 @@ class _MemReadBase(object):
             raise PyrtlError('memory index bitwidth > addrwidth')
         return _MemIndexed(mem=self, index=item)
 
-    def _readaccess(self, addr):
-        # FIXME: add conditional read ports
-        return self._build_read_port(addr)
-
     def _build_read_port(self, addr):
         if self.max_read_ports is not None:
             self.read_ports += 1
@@ -137,10 +141,6 @@ class _MemReadBase(object):
         working_block().add_net(readport_net)
         self.readport_nets.append(readport_net)
         return data
-
-    def __setitem__(self, key, value):
-        """ Not legal on a object that only allows for reads"""
-        raise PyrtlError("error, invalid call __setitem__ made on _MemReadBase")
 
     def _make_copy(self, block):
         pass
